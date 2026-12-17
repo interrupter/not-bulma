@@ -11,6 +11,13 @@ import { getToday, getTodayDate, localIsoDate, pad } from "./common/dates.js";
 import { createLogging } from "./common/logger.js";
 
 import deepmerge from "./common/deepmerge.js";
+import { getEnvType, getTzOffset, setEnvType } from "./common/env.js";
+import {
+    getJSON,
+    navigate as navigateUrl,
+    wait,
+} from "./common/net.js";
+import { createAbsorb } from "./common/absorb.js";
 
 /**
  *  Collection of common functions
@@ -42,10 +49,26 @@ class notCommon {
         );
     }
 
-    static TZ_OFFSET = (new Date().getTimezoneOffset() / 60) * -1;
+    /**
+     *  Смещение часового пояса в часах; вычисляется при обращении,
+     *  а не при импорте модуля (фаза D).
+     *  @return {number}
+     */
+    static get TZ_OFFSET() {
+        return getTzOffset();
+    }
     static DEV_ENV = "production";
-    // @ts-ignore
-    static ENV_TYPE = window.NOT_ENV_TYPE ?? notCommon.DEV_ENV;
+    /**
+     *  Тип окружения: переопределение ?? window.NOT_ENV_TYPE ?? DEV_ENV.
+     *  Вычисляется при обращении, а не при импорте модуля (фаза D).
+     *  Присваивание устанавливает переопределение (используется mute()).
+     */
+    static get ENV_TYPE() {
+        return getEnvType(notCommon.DEV_ENV);
+    }
+    static set ENV_TYPE(value) {
+        setEnvType(value);
+    }
     static NOOP = () => {};
 
     static mute() {
@@ -242,74 +265,6 @@ class notCommon {
         return notCommon.deepMerge(conf, conf2);
     }
 
-    static absorbModule() {
-        let defaultConf, //app options
-            mod, //module options
-            targets = {}; //various collections
-        if (arguments.length == 1) {
-            targets = { ...arguments[0] };
-            if (Object.hasOwnProperty.call(arguments[0], "defaultConf")) {
-                defaultConf = arguments[0].defaultConf;
-                delete targets.defaultConf;
-            }
-            if (Object.hasOwnProperty.call(arguments[0], "mod")) {
-                mod = arguments[0].mod;
-                delete targets.mod;
-            }
-        } else {
-            notCommon.log(
-                "WARNING: absorbModule format obsoleted, use object {defaultConf, mod, services, uis, wsc, etc}"
-            );
-            defaultConf = arguments[0];
-            mod = arguments[1];
-            if (arguments.length > 2) {
-                targets.services = arguments[2];
-            }
-            if (arguments.length > 3) {
-                targets.uis = arguments[3];
-            }
-            if (arguments.length > 4) {
-                targets.wcs = arguments[4];
-            }
-        }
-        for (let prop in mod) {
-            //add manifest to other
-            if (prop === "manifest") {
-                defaultConf = notCommon.extendAppConfig(
-                    defaultConf,
-                    mod.manifest
-                );
-                continue;
-            }
-            if (typeof notCommon.get(`absorb.${prop}`) === "function") {
-                // @ts-ignore
-                if (!Object.hasOwn(targets, prop)) {
-                    targets[prop] = {};
-                    notCommon.log(
-                        `WARNING: no accamulator object provided for '${prop}' collection`
-                    );
-                }
-                notCommon.get(`absorb.${prop}`)(targets[prop], mod[prop]);
-            } else if (prop.indexOf("nc") === 0) {
-                // @ts-ignore
-                if (!Object.hasOwn(defaultConf, "controllers")) {
-                    defaultConf.controllers = {};
-                }
-                defaultConf.controllers[prop] = mod[prop];
-            } else {
-                //in case of some other stuff presented, isolating it in special var
-                // @ts-ignore
-                if (!Object.hasOwn(window, "notEnv")) {
-                    // @ts-ignore
-                    window.notEnv = {};
-                }
-                // @ts-ignore
-                window.notEnv[prop] = mod[prop];
-            }
-        }
-        return defaultConf;
-    }
-
     static defineIfNotExists(obj, key, defaultValue) {
         // @ts-ignore
         if (!Object.hasOwn(obj, key)) {
@@ -399,15 +354,9 @@ class notCommon {
         return notCommon.MANAGER;
     }
 
-    static getJSON(url) {
-        return fetch(url).then((response) => response.json());
-    }
+    static getJSON = getJSON;
 
-    static wait(sec) {
-        return new Promise((res) => {
-            setTimeout(res, sec * 1000);
-        });
-    }
+    static wait = wait;
 
     static registerWidgetEvents(events) {
         if (notCommon.getApp()) {
@@ -418,8 +367,7 @@ class notCommon {
     }
 
     static navigate(url) {
-        notCommon.getApp() &&
-            notCommon.getApp().getWorking("router").navigate(url);
+        navigateUrl(notCommon, url);
     }
 
     static select(variantsSet, value, def) {
@@ -441,96 +389,14 @@ class notCommon {
 //в класс здесь, до любых runtime-вызовов (в т.ч. register ниже).
 Object.assign(notCommon, createLogging(notCommon));
 
-function absorbServices(target, src) {
-    if (target) {
-        for (let serv in src) {
-            // @ts-ignore
-            if (Object.hasOwn(target, serv)) {
-                notCommon.logError(`services property duplication ${serv}`);
-            }
-            target[serv] = src[serv];
-        }
-    }
-}
+// Absorb-функции вынесены в common/absorb.js (фаза D); связываются
+// с владельцем через фабрику и регистрируются под теми же ключами.
+const absorb = createAbsorb(notCommon);
 
-function extendWSClient(wcs, wscName, wscOptions) {
-    // @ts-ignore
-    if (!Object.hasOwn(wcs, wscName)) {
-        wcs[wscName] = {
-            connection: {},
-            router: {
-                routes: {},
-            },
-            messenger: {},
-        };
-    }
-    let target = wcs[wscName];
-    // @ts-ignore
-    if (Object.hasOwn(wscOptions, "router")) {
-        // @ts-ignore
-        if (Object.hasOwn(wscOptions.router, "routes")) {
-            for (let routeType in wscOptions.router.routes) {
-                // @ts-ignore
-                if (!Object.hasOwn(target.router.routes, routeType)) {
-                    target.router.routes[routeType] = {};
-                }
-                Object.assign(target.router.routes[routeType], {
-                    ...wscOptions.router.routes[routeType],
-                });
-            }
-        }
-    }
-    // @ts-ignore
-    if (Object.hasOwn(wscOptions, "messenger")) {
-        Object.assign(target.messenger, { ...wscOptions.messenger });
-    }
-    // @ts-ignore
-    if (Object.hasOwn(wscOptions, "connection")) {
-        Object.assign(target.connection, { ...wscOptions.connection });
-    }
-    for (let t of ["name", "getToken", "logger", "identity", "credentials"]) {
-        // @ts-ignore
-        if (Object.hasOwn(wscOptions, t)) {
-            target[t] = wscOptions[t];
-        }
-    }
-}
-
-function absorbWSC(target, src) {
-    if (target) {
-        for (let wsClientName in src) {
-            extendWSClient(target, wsClientName, src[wsClientName]);
-        }
-    }
-}
-
-function absorbUIs(target, src) {
-    if (target) {
-        for (let ui in src) {
-            // @ts-ignore
-            if (Object.hasOwn(target, ui)) {
-                notCommon.logError(`uis property duplication ${ui}`);
-            }
-            target[ui] = src[ui];
-        }
-    }
-}
-
-function absorbFields(target, src) {
-    if (target) {
-        for (let ui in src) {
-            // @ts-ignore
-            if (Object.hasOwn(target, ui)) {
-                notCommon.logError(`fields property duplication ${ui}`);
-            }
-            target[ui] = src[ui];
-        }
-    }
-}
-
-notCommon.register("absorb.wsc", absorbWSC);
-notCommon.register("absorb.services", absorbServices);
-notCommon.register("absorb.uis", absorbUIs);
-notCommon.register("absorb.fields", absorbFields);
+notCommon.absorbModule = absorb.absorbModule;
+notCommon.register("absorb.wsc", absorb.absorbWSC);
+notCommon.register("absorb.services", absorb.absorbServices);
+notCommon.register("absorb.uis", absorb.absorbUIs);
+notCommon.register("absorb.fields", absorb.absorbFields);
 
 export default notCommon;
