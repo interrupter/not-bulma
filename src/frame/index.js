@@ -21,7 +21,6 @@ import notBase from "./base.js";
 
 import { COMPONENTS, FIELDS, VARIANTS } from "./LIB.js";
 
-
 import UIAdapterSvelte from "./ui.adapter.svelte.js";
 /*
   application main infrastructure setter
@@ -48,21 +47,20 @@ import {
 } from "./components";
 
 import createCRUDActionUIView from "./crud/create.crud.action.ui.view.js";
+import createCRUDActionUIUpdate from "./crud/create.crud.action.ui.update.js";
 import notCRUD from "./crud/controller.crud.svelte.js";
 import notCRUDRouter from "./crud/router.js";
 import notCRUDRouterPlain from "./crud/router.plain.js";
 import notCRUDRouterSwitch from "./crud/router.switch.js";
 import notServiceModelSearch from "./crud/search.service.js";
 
-const ncCRUD = notCRUD; //legacy alias
-
 export {
     COMPONENTS,
     FIELDS,
     UIForm,
     VARIANTS,
-    ncCRUD,
     createCRUDActionUIView,
+    createCRUDActionUIUpdate,
     notAPI,
     notApp,
     notBase,

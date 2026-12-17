@@ -224,7 +224,7 @@ class CRUDGenericAction {
      *  Sets via `.$set` method `loading` to `true`
      *
      * @static
-     * @param {import('../../controller.crud')} controller
+     * @param {import('../../controller.crud.svelte.js')} controller
      * @memberof CRUDGenericAction
      */
     static setUILoading(controller) {
@@ -235,7 +235,7 @@ class CRUDGenericAction {
      *  Sets via `.$set` method `loading` to `false`
      *
      * @static
-     * @param {import('../../controller.crud')} controller
+     * @param {import('../../controller.crud.svelte.js')} controller
      * @memberof CRUDGenericAction
      */
     static setUILoaded(controller) {
@@ -246,7 +246,7 @@ class CRUDGenericAction {
      *  Sets via `.$set` method `error` to `message`
      *
      * @static
-     * @param {import('../../controller.crud')} controller
+     * @param {import('../../controller.crud.svelte.js')} controller
      * @param   {Error} message     error message
      * @memberof CRUDGenericAction
      */

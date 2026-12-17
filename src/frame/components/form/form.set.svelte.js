@@ -166,9 +166,9 @@ class notFormSet extends notBase {
         this.#formComponent = null;
         this.destroyForm();
         this.destroyFrame();
-        thi.setData(null);
-        thi.setOptions(null);
-        thi.setWorking(null);
+        this.setData(null);
+        this.setOptions(null);
+        this.setWorking(null);
     }
 
     getFrameTargetEl() {

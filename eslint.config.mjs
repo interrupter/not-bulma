@@ -1,24 +1,23 @@
 import globals from "globals";
+import storybook from "eslint-plugin-storybook";
+import svelte from "eslint-plugin-svelte";
+import svelteParser from "svelte-eslint-parser";
 import babelParser from "@babel/eslint-parser";
-import parser from "svelte-eslint-parser";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import js from "@eslint/js";
-import { FlatCompat } from "@eslint/eslintrc";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const compat = new FlatCompat({
-    baseDirectory: __dirname,
-    recommendedConfig: js.configs.recommended,
-    allConfig: js.configs.all,
-});
-
-const GLOBALS_BROWSER_FIX = Object.assign({}, globals.browser, {
-    AudioWorkletGlobalScope: globals.browser["AudioWorkletGlobalScope "],
-});
-
-delete GLOBALS_BROWSER_FIX["AudioWorkletGlobalScope "];
+// Legacy .js-дубликаты, удалённые при завершении миграции на Svelte 5.
+// Импорт любого из этих путей — регрессия миграции.
+const LEGACY_IMPORT_PATTERNS = [
+    "**/lib.mjs",
+    "**/form/form",
+    "**/form/form.set",
+    "**/breadcrumbs/breadcrumbs",
+    "**/navigation/menu",
+    "**/side/index",
+    "**/top/index",
+    "**/table/stores",
+    "**/controller.crud",
+];
 
 export default [
     {
@@ -28,16 +27,18 @@ export default [
             "coverage/**/*",
             "docs/**/*",
             "test/**/*",
+            "storybook-static/**/*",
             "**/*.scss",
             "**/*.css",
         ],
     },
-    ...compat.extends("eslint:recommended", "plugin:svelte/recommended"),
+    js.configs.recommended,
+    ...svelte.configs["flat/recommended"],
+    ...storybook.configs["flat/recommended"],
     {
-        plugins: {},
         languageOptions: {
             globals: {
-                ...GLOBALS_BROWSER_FIX,
+                ...globals.browser,
                 ...globals.mongo,
                 ...globals.mocha,
                 ENV: true,
@@ -45,7 +46,6 @@ export default [
 
             parser: babelParser,
             ecmaVersion: 2022,
-            sourceType: "script",
 
             parserOptions: {
                 requireConfigFile: false,
@@ -65,14 +65,23 @@ export default [
             "linebreak-style": ["error", "unix"],
             semi: ["error", "always"],
             "no-useless-escape": [0],
+
+            "no-restricted-imports": [
+                "error",
+                {
+                    patterns: LEGACY_IMPORT_PATTERNS,
+                },
+            ],
         },
     },
     {
-        files: ["**/*.svelte", "**/*.svelte.js", "**/*.js"],
-
+        files: ["**/*.svelte"],
         languageOptions: {
-            parser: parser,
+            parser: svelteParser,
+            parserOptions: {
+                extraFileExtensions: [".svelte"],
+                sourceType: "module",
+            },
         },
     },
-    ...storybook.configs["flat/recommended"],
 ];

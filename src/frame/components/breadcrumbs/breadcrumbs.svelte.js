@@ -47,6 +47,7 @@ class notBreadcrumbs {
         if (this.ui) {
             local_ui_props.items = this.getBreadcrumbs();
         }
+        return this;
     }
 
     static remove() {

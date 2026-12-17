@@ -22,7 +22,7 @@ export default class CRUDActionList {
      *
      *
      * @static
-     * @param {import('../controller.crud').default} controller
+     * @param {import('../controller.crud.svelte.js').default} controller
      * @param {string} value
      * @param {number} [delay=0]
      * @param {Array<string>} [actions=["details", "update", "delete"]]

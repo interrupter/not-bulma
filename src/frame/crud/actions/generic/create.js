@@ -31,7 +31,7 @@ class CRUDGenericActionCreate extends CRUDGenericAction {
 
     /**
      *
-     * @param {import('../../controller.crud')} controller
+     * @param {import('../../controller.crud.svelte.js')} controller
      * @param {any}                         params
      * @returns {import('not-node/src/types').notAppResponse}
      */

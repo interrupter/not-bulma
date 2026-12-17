@@ -1,6 +1,6 @@
 import notCommon from "../common";
 import { DEFAULT_TRASFORMER } from "./const";
-import notForm from "../components/form/form";
+import notForm from "../components/form/form.svelte.js";
 
 export default ({
     MODEL_NAME,
