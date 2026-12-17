@@ -8,6 +8,7 @@ import {
     trimBackslash,
 } from "./common/strings.js";
 import { getToday, getTodayDate, localIsoDate, pad } from "./common/dates.js";
+import { createLogging } from "./common/logger.js";
 
 /*
 https://github.com/TehShrike/is-mergeable-object
@@ -310,123 +311,6 @@ class notCommon {
 
     static getToday = getToday;
 
-    static backlog = [];
-
-    static backlogAdd(msg, type = "log") {
-        if (notCommon.get("backlog") === true) {
-            notCommon.backlog.push({ msg, type });
-        }
-    }
-
-    static dumpBacklog() {
-        while (notCommon.backlog.length) {
-            let row = notCommon.backlog.shift();
-            window[notCommon.LOG][row.type](...row.msg);
-        }
-    }
-
-    static logMsg() {
-        let now = notCommon.localIsoDate();
-        // eslint-disable-next-line no-console
-        window[notCommon.LOG].log(`[${now}]: `, ...arguments);
-        notCommon.backlogAdd([`[${now}]: `, ...arguments], "log");
-    }
-
-    static log() {
-        notCommon.logMsg(...arguments);
-    }
-
-    static createLogger(prefix) {
-        return {
-            log: notCommon.genLogMsg(prefix),
-            error: notCommon.genLogError(prefix),
-            debug: notCommon.genLogDebug(prefix),
-            report: notCommon.report,
-        };
-    }
-
-    //Генерация метода вывода сообщений в консоль с указанием префикса.
-    static genLogMsg(prefix) {
-        return function () {
-            //not arrow bc of arguments special var is not available in arrow functions
-            let now = notCommon.localIsoDate();
-            // eslint-disable-next-line no-console
-            window[notCommon.LOG].log(`[${now}]: ${prefix}::`, ...arguments);
-            notCommon.backlogAdd(
-                [`[${now}]: ${prefix}::`, ...arguments],
-                "log"
-            );
-        };
-    }
-
-    /**
-     * Определяет является ли окружение окружением разработки
-     * @returns  {boolean} true если это запущено в окружении разработки
-     **/
-    static isDev() {
-        return notCommon.ENV_TYPE === notCommon.DEV_ENV;
-    }
-
-    static debug() {
-        if (notCommon.isDev()) {
-            return notCommon.logMsg(...arguments);
-        } else {
-            return notCommon.NOOP;
-        }
-    }
-
-    static genLogDebug(prefix) {
-        if (notCommon.isDev()) {
-            return notCommon.genLogMsg(prefix);
-        } else {
-            return notCommon.NOOP;
-        }
-    }
-
-    static error() {
-        notCommon.logError(...arguments);
-    }
-
-    //Функция вывода сообщения об ошибке
-    static logError() {
-        let now = notCommon.localIsoDate();
-        // eslint-disable-next-line no-console
-        window[notCommon.LOG].error(`[${now}]: `, ...arguments);
-        notCommon.backlogAdd([`[${now}]: `, ...arguments], "error");
-    }
-
-    static genLogError(prefix) {
-        return function () {
-            //do not change to arrow function, bc of arguments
-            let now = notCommon.localIsoDate();
-            // eslint-disable-next-line no-console
-            window[notCommon.LOG].error(`[${now}]: ${prefix}::`, ...arguments);
-            notCommon.backlogAdd(
-                [`[${now}]: ${prefix}::`, ...arguments],
-                "error"
-            );
-        };
-    }
-
-    static report(e) {
-        if (notCommon.getApp()) {
-            let reporter = notCommon.getApp().getService("nsErrorReporter");
-            if (reporter) {
-                reporter.report(e).catch(notCommon.error);
-            }
-        } else {
-            if (!notCommon.get("production")) {
-                notCommon.error(...arguments);
-            }
-        }
-    }
-
-    static trace() {
-        if (!notCommon.get("production")) {
-            notCommon.trace(...arguments);
-        }
-    }
-
     static trimBackslash = trimBackslash;
 
     /**
@@ -683,6 +567,10 @@ class notCommon {
         }
     }
 }
+
+//Логгирование вынесено в common/logger.js (фаза B); методы добавляются
+//в класс здесь, до любых runtime-вызовов (в т.ч. register ниже).
+Object.assign(notCommon, createLogging(notCommon));
 
 function absorbServices(target, src) {
     if (target) {
