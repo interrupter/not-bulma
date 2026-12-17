@@ -87,8 +87,13 @@ agreed
 
     export function setFieldValid(fieldName, value) {
         form = FormHelpers.setFieldValid(form, fieldName, value);
-        if (fieldsHasErrors !== some) {
-            fieldsHasErrors = some;
+        // после нормализации ошибок в helpers вычисляем,
+        // остались ли у других полей активные ошибки
+        const hasFieldErrors = Object.entries(form).some(
+            ([fname, field]) => fname !== fieldName && field.errors !== false
+        );
+        if (fieldsHasErrors !== hasFieldErrors) {
+            fieldsHasErrors = hasFieldErrors;
         }
     }
 

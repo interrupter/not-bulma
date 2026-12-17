@@ -54,18 +54,18 @@
 
     updateList();
 
-    let allErrors;
+    let allErrors = $state([]);
     run(() => {
         allErrors = [].concat(
             errors ? errors : [],
             formErrors ? formErrors : []
         );
     });
-    let showErrors;
+    let showErrors = $state(false);
     run(() => {
         showErrors = !(validated && valid) && inputStarted;
     });
-    let validationClasses;
+    let validationClasses = $state(UICommon.CLASS_OK);
     run(() => {
         validationClasses =
             valid === true || !inputStarted

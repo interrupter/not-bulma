@@ -10,7 +10,7 @@
     /** @type {Props} */
     let { id, class: classes = "", children } = $props();
 
-    let classesInner;
+    let classesInner = $state(`block-inner-vertical ${classes}`);
 
     $effect(() => {
         classesInner = `block-inner-vertical ${classes}`;

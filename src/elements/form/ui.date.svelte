@@ -45,7 +45,7 @@
     let iconClasses = $derived(
         (icon ? " has-icons-left " : "") + " has-icons-right "
     );
-    let allErrors;
+    let allErrors = $state([]);
     run(() => {
         allErrors = [].concat(
             errors ? errors : [],
@@ -53,11 +53,11 @@
         );
     });
     let invalid = $derived(valid === false || formLevelError);
-    let showErrors;
+    let showErrors = $state(false);
     run(() => {
         showErrors = !(validated && valid) && inputStarted;
     });
-    let validationClasses;
+    let validationClasses = $state(UICommon.CLASS_OK);
     run(() => {
         validationClasses =
             valid === true || !inputStarted

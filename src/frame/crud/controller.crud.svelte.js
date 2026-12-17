@@ -38,6 +38,16 @@ class notCRUD extends notController {
         title: "",
     };
 
+    /**
+     * Ключи локализации для заголовков списка/карточки.
+     * Используются статические MODULE_NAME и MODEL_NAME, которые
+     * наследуются от notController со значениями по умолчанию
+     * ("main" и "ModelName"). В подклассе переопределяйте их:
+     *   static MODULE_NAME = "admin";
+     *   static MODEL_NAME = "Users";
+     * иначе в ключах и URL останутся значения-заглушки.
+     * @static
+     */
     static get LABELS() {
         return Object.freeze({
             plural: `${this.MODULE_NAME}:${this.MODEL_NAME}_label_plural`,
