@@ -1,5 +1,13 @@
 // @ts-ignore
 import notPath from "not-path";
+import {
+    capitalizeFirstLetter,
+    escapeHtml,
+    lowerFirstLetter,
+    strLengthCap,
+    trimBackslash,
+} from "./common/strings.js";
+import { getToday, getTodayDate, localIsoDate, pad } from "./common/dates.js";
 
 /*
 https://github.com/TehShrike/is-mergeable-object
@@ -174,17 +182,12 @@ class notCommon {
         notCommon.ENV_TYPE = "production";
     }
 
-    static pad(n) {
-        return n < 10 ? "0" + n : n;
-    }
+    static pad = pad;
     /**
      *  Returns today Date object without hours, minutes, seconds
      *  @return {number}  current date with 00:00:00 in ms of unix time
      */
-    static getTodayDate() {
-        let t = new Date();
-        return new Date(t.getFullYear(), t.getMonth(), t.getDate()).getTime();
-    }
+    static getTodayDate = getTodayDate;
 
     /**
      *  Returns true if object has field of name
@@ -303,33 +306,9 @@ class notCommon {
         return typeof data == "object" && data instanceof Array;
     }
 
-    static localIsoDate(date) {
-        date = date || new Date();
-        let localIsoString =
-            date.getFullYear() +
-            "-" +
-            notCommon.pad(date.getMonth() + 1) +
-            "-" +
-            notCommon.pad(date.getDate()) +
-            "T" +
-            notCommon.pad(date.getHours()) +
-            ":" +
-            notCommon.pad(date.getMinutes()) +
-            ":" +
-            notCommon.pad(date.getSeconds());
-        return localIsoString;
-    }
+    static localIsoDate = localIsoDate;
 
-    static getToday() {
-        let today = new Date();
-        let date =
-            today.getFullYear() +
-            "-" +
-            notCommon.pad(today.getMonth() + 1) +
-            "-" +
-            notCommon.pad(today.getDate());
-        return date;
-    }
+    static getToday = getToday;
 
     static backlog = [];
 
@@ -448,15 +427,7 @@ class notCommon {
         }
     }
 
-    static trimBackslash(str) {
-        if (str.indexOf("/") === 0) {
-            str = str.substring(1);
-        }
-        if (str[str.length - 1] === "/") {
-            str = str.substring(0, str.length - 1);
-        }
-        return str;
-    }
+    static trimBackslash = trimBackslash;
 
     /**
      *  Builds URL with structure like prefix/module/model/id/action
@@ -498,30 +469,13 @@ class notCommon {
         return url.join("/").replace(/\/\//g, "/");
     }
 
-    static capitalizeFirstLetter(name) {
-        return name.charAt(0).toUpperCase() + name.slice(1);
-    }
+    static capitalizeFirstLetter = capitalizeFirstLetter;
 
-    static lowerFirstLetter(string) {
-        return string.charAt(0).toLowerCase() + string.slice(1);
-    }
+    static lowerFirstLetter = lowerFirstLetter;
 
-    static strLengthCap(str, MAX_TITLE_LENGTH = 50, POST_FIX = "...") {
-        if (typeof str === "string" && str.length > MAX_TITLE_LENGTH) {
-            return str.substr(0, MAX_TITLE_LENGTH) + POST_FIX;
-        } else {
-            return str;
-        }
-    }
+    static strLengthCap = strLengthCap;
 
-    static escapeHtml(unsafe) {
-        return unsafe
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#039;");
-    }
+    static escapeHtml = escapeHtml;
 
     static startApp(starter) {
         document.addEventListener("DOMContentLoaded", starter);
@@ -820,6 +774,6 @@ function absorbFields(target, src) {
 notCommon.register("absorb.wsc", absorbWSC);
 notCommon.register("absorb.services", absorbServices);
 notCommon.register("absorb.uis", absorbUIs);
-notCommon.register("absorb.uis", absorbFields);
+notCommon.register("absorb.fields", absorbFields);
 
 export default notCommon;
