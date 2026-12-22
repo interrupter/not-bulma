@@ -28,7 +28,6 @@
     let {
         value = [],
         variants = [],
-        placeholder = "",
         emptyValueTitle = "no-selection",
         emptyValueEnabled = true,
         emptyValue,
@@ -41,6 +40,7 @@
         valid = true,
         class: classes = "",
         onchange = () => true,
+        placeholder: _placeholder = "",
         ...others
     } = $props();
 
@@ -104,7 +104,7 @@
 
 {#if readonly}
     {#if value && Array.isArray(value) && value.length}
-        {#each selectedVariants as selectedVariant}
+        {#each selectedVariants as selectedVariant (selectedVariant.id)}
             <span class="mr-2">{$LOCALE[selectedVariant.title]}</span>
         {/each}
     {:else if emptyValueEnabled}

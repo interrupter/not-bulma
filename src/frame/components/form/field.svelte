@@ -69,7 +69,7 @@
 </script>
 
 {#if hidden}
-    {#each controls as control}
+    {#each controls as control, index (index)}
         {@const SvelteComponent = COMPONENTS.get(control.component)}
         <SvelteComponent {...control} {onchange} fieldname={name} />
     {/each}
@@ -79,7 +79,7 @@
             <UILabel id={fieldId} label={label || controls[0].label} />
         </div>
         <div class="field-body" id={fieldId}>
-            {#each controls as control}
+            {#each controls as control, index (index)}
                 {@const SvelteComponent_1 = COMPONENTS.get(control.component)}
                 <SvelteComponent_1 {...control} {onchange} fieldname={name} />
             {/each}
@@ -87,7 +87,7 @@
     </div>
 {:else}
     <div class="field {fieldClasses} {fieldId}">
-        {#each controls as control}
+        {#each controls as control, index (index)}
             <UILabel
                 id="form-field-{control.component}-{name}"
                 label={control.label}

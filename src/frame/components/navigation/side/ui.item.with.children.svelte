@@ -24,7 +24,7 @@
 
     function onClick(ev) {
         ev.preventDefault();
-        dispatch("navigate", {
+        onnavigate({
             full: ev.target.getAttribute("href"),
             short: ev.target.dataset.href,
         });

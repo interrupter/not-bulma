@@ -1,6 +1,5 @@
 <script>
     import notPath from "not-path";
-    import { LOCALE } from "../../locale";
     import UISelect from "./ui.select.svelte";
     import notCommon from "../../frame/common";
     import { DEFAULT_STATUS_SUCCESS } from "../../frame/const";
@@ -83,8 +82,8 @@
                 .setPager(actionPager)
                 .setSearch(actionSearch);
             const response = await Model[`$` + actionName]();
+            const result = response.result;
             if (response.status === DEFAULT_STATUS_SUCCESS) {
-                const result = response.result;
                 variants = result.map((item) => {
                     return {
                         id: notPath.get(optionId, item),

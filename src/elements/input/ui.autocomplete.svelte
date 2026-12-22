@@ -3,7 +3,6 @@
 
     import { LOCALE } from "../../locale/index";
     import UITextfieldInput from "./ui.textfield.svelte";
-    import UICommon from "../common.js";
 
     /**
      * More properties at https://github.com/pstanoev/simple-svelte-autocomplete#properties

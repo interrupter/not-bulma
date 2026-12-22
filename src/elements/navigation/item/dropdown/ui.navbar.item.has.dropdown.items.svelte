@@ -1,7 +1,7 @@
 <script>
     import UINavbarItem from "../ui.navbar.item.svelte";
 
-    let { items, root, onclick, children } = $props();
+    let { items, children } = $props();
 </script>
 
 {#if items && items.length}

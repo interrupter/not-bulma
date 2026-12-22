@@ -1,8 +1,6 @@
 <script>
     import "bulma-pageloader";
 
-    import Lib from "../../lib.js";
-
     import { LOCALE } from "../../../locale";
 
     import UIField from "./field.svelte";
@@ -235,10 +233,10 @@ agreed
             {/if}
         {/if}
 
-        {#each fields as field}
+        {#each fields as field, index (index)}
             {#if Array.isArray(field)}
                 <div class="columns">
-                    {#each field as subfield}
+                    {#each field as subfield (subfield)}
                         {#if form[subfield] && form[subfield].component}
                             {#if form[subfield].visible}
                                 <div
@@ -282,7 +280,7 @@ agreed
         {#if !buttonsFirst}
             {#if formErrors.length > 0}
                 <div class="edit-form-error notification is-danger">
-                    {#each formErrors as formError}
+                    {#each formErrors as formError, index (index)}
                         <span>{$LOCALE[formError]}</span>
                     {/each}
                 </div>

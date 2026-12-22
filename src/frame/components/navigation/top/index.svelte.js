@@ -1,6 +1,6 @@
 import Menu from "../menu.svelte.js";
 import UINavbar from "../../../../elements/navigation/ui.navbar.svelte";
-import { mount, unmount } from "svelte";
+import { mount } from "svelte";
 
 const TYPE = "top";
 

@@ -104,8 +104,8 @@
 </script>
 
 <UITitle title={label} size={5} />
-{#each list as item, index (item.id)}
-    <UIColumns>
+{#each list as item (item.id)}
+<UIColumns>
         <UIColumn classes="is-6">
             {item.title}
         </UIColumn>
@@ -114,7 +114,7 @@
         </UIColumn>
         {#if !readonly}
             <UIColumn classes="is-2">
-                <UIButton icon={"minus"} action={() => remove(item.id)} />
+                <UIButton icon="minus" action={() => remove(item.id)} />
             </UIColumn>
         {/if}
     </UIColumns>
@@ -128,7 +128,7 @@
             <UINumber bind:value={newVal.number} />
         </UIColumn>
         <UIColumn classes="is-2">
-            <UIButton icon={"plus"} action={() => add()} />
+            <UIButton icon="plus" action={() => add()} />
         </UIColumn>
     </UIColumns>
 {/if}

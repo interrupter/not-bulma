@@ -297,6 +297,7 @@ value: variantId
             const defValue = getDefaultItemSublime();
             toggle({ id: defValue.valueId, group: defValue.groupId });
         } else {
+            // no default selection to apply
         }
     }
 

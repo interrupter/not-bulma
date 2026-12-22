@@ -45,9 +45,11 @@
 </script>
 
 {#if title}
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
     {@html resultTitle}
 {/if}
 
 {#if subtitle}
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
     {@html resultSubtitle}
 {/if}

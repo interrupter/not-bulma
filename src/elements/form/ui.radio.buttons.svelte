@@ -1,5 +1,4 @@
 <script>
-    import { LOCALE } from "../../locale/index";
     import { onMount } from "svelte";
 
     //

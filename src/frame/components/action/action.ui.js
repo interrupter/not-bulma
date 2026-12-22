@@ -1,13 +1,10 @@
-import notCommon from "../../common";
 import notBase from "../../base";
-
-import UICommon from "../../../elements/common.js";
 
 import UIActionContainer from "./ui.action.container.svelte";
 import UIAdapterSvelte from "../../ui.adapter.svelte";
 
 const DEFAULT_CONTAINER_SELECTOR = ".container";
-import { DEFAULT_STATUS_SUCCESS, DEFAULT_STATUS_ERROR } from "../../const";
+import { DEFAULT_STATUS_SUCCESS } from "../../const";
 
 class notActionUI extends notBase {
     //UI renderer component class constructor
@@ -60,7 +57,7 @@ class notActionUI extends notBase {
 
     resetLoading() {
         this.emit("onloaded");
-        this.#ui.set('loaderActive', false)
+        this.#ui.set('loaderActive', false);
     }
 
     hideAll(){        

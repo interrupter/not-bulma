@@ -39,7 +39,6 @@
         onchange = () => true,
         fieldname = "list-select-tags",
         variants = [],
-        variantsSelected = {},
         value,
         //behaviour managers
         behaviourUI = ListGroupsUITreeDTO,
@@ -95,10 +94,13 @@
     }
 
     export const valueAsVariants = () =>
-        behaviourValue.valueAsVariants(value, variants);
+        behaviourValue.valueAsVariants(value, variants, {
+            multiple,
+            onlyOnePerGroup,
+            atLeastOne,
+        });
 
     function triggerChange() {
-        variantsSelected = valueAsVariants();
         onchange({
             field: fieldname,
             value,
@@ -148,7 +150,7 @@
     };
 
     export const selectNoneInGroup = (groupId) => {
-        behaviour.selectNoneInGroup(variants, value, groupId, {
+        behaviourValue.selectNoneInGroup(variants, value, groupId, {
             multiple,
             onlyOnePerGroup,
             atLeastOne,

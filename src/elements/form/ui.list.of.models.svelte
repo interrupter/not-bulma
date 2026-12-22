@@ -3,8 +3,6 @@
     import notCommon from "../../frame/common.js";
     import UIList from "../list/ui.list.svelte";
 
-    import { onMount } from "svelte";
-
     //field props
 
     /**
@@ -39,7 +37,6 @@
 
     /** @type {Props} */
     let {
-        inputStarted = false,
         value = $bindable([]),
         placeholder = $bindable(""),
         fieldname = $bindable("selectFromModel"),
@@ -67,11 +64,11 @@
         transformValueItemToListItem = (item) => {
             return item
                 ? {
-                      id: item._id,
-                      title: item.title,
-                      description: item.description,
-                      value: item,
-                  }
+                    id: item._id,
+                    title: item.title,
+                    description: item.description,
+                    value: item,
+                }
                 : undefined;
         },
         onchange = () => {},

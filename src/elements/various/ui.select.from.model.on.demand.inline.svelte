@@ -83,8 +83,9 @@
                 .setPager(actionPager)
                 .setSearch(actionSearch);
             const response = await Model[`$` + actionName]();
+            const result = response.result;
             if (response.status === DEFAULT_STATUS_SUCCESS) {
-                resultsList = response.result;
+                resultsList = result;
                 variants = resultsList.map((item) => {
                     return {
                         id: notPath.get(optionId, item),

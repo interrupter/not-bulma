@@ -1,6 +1,5 @@
 <script>
     import "bulma-pageloader";
-    import { LOCALE } from "../../locale";
 
     //hidden - no loader
     //container - parent container of form
@@ -24,10 +23,6 @@
 
     const showWhenSizeIs = ["page", "container"];
 </script>
-
-{#snippet loaderTitle()}
-    <span class="title">{$LOCALE[title]}</span>
-{/snippet}
 
 <div class="loader-wrapper">
     {@render children?.()}

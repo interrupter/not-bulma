@@ -38,7 +38,6 @@
         onchange = () => true,
         fieldname = "list-select-tags",
         variants = [],
-        variantsSelected = {},
         value,
         behaviourUI = ListGroupsUITreeDTO,
         behaviourValue = ListGroupsValueDTO,
@@ -79,10 +78,13 @@
     });
 
     export const valueAsVariants = () =>
-        behaviourValue.valueAsVariants(value, variants);
+        behaviourValue.valueAsVariants(value, variants, {
+            multiple,
+            onlyOnePerGroup,
+            atLeastOne,
+        });
 
     function triggerChange() {
-        variantsSelected = valueAsVariants();
         onchange({
             field: fieldname,
             value,

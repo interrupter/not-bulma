@@ -42,8 +42,6 @@
         fieldname = "selectFromModel",
         required = true,
         readonly = false,
-        multiple = false,
-        size = 8,
         valid = true,
         modelName = "",
         actionName = "",
@@ -60,11 +58,11 @@
         transformValueItemToListItem = (item) => {
             return item
                 ? {
-                      id: item._id,
-                      title: item.title,
-                      description: item.description,
-                      value: item,
-                  }
+                    id: item._id,
+                    title: item.title,
+                    description: item.description,
+                    value: item,
+                }
                 : undefined;
         },
     } = $props();

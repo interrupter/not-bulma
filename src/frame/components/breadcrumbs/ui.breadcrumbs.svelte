@@ -24,7 +24,7 @@
 
 <nav class="breadcrumb" aria-label="breadcrumbs">
     <ul>
-        {#each items as link, index}
+        {#each items as link, index (index)}
             {#if items.length === index + 1}
                 <li class="is-active">
                     <a

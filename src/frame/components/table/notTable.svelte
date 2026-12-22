@@ -70,7 +70,7 @@
         try {
             let data = ev.currentTarget.value.trim();
             onSearchChange(data);
-        } catch (e) {
+        } catch (_e) {
             return;
         }
     }
@@ -78,7 +78,7 @@
     function _onSearchChange(event) {
         try {
             onSearchChange(event);
-        } catch (e) {
+        } catch (_e) {
             return;
         }
     }
@@ -86,7 +86,7 @@
     function _onFilterChange(event) {
         try {
             onFilterChange(event);
-        } catch (e) {
+        } catch (_e) {
             return;
         }
     }
@@ -213,7 +213,7 @@
                     /></th
                 >
             {/if}
-            {#each fields as field}
+            {#each fields as field (field.path)}
                 {@const propPath = field.path.substring(1)}
                 <th
                     class={(field.hideOnMobile ? " is-hidden-touch" : "") +

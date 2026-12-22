@@ -170,6 +170,28 @@ export default class UICommon {
         }
     }
 
+    /**
+     * Checks that val is a string or a number
+     * @static
+     * @param {*} val
+     * @returns {boolean}
+     * @memberof UICommon
+     */
+    static stringOrNumber(val) {
+        return typeof val === "string" || typeof val === "number";
+    }
+
+    /**
+     * Checks that every element of arr is a string or a number
+     * @static
+     * @param {*} arr
+     * @returns {boolean}
+     * @memberof UICommon
+     */
+    static stringsOfNumbers(arr) {
+        return Array.isArray(arr) && arr.every((val) => this.stringOrNumber(val));
+    }
+
     static addIds(arr, fieldName = 'id'){
         return arr.map((itm, index)=>{
             itm[fieldName] = index;

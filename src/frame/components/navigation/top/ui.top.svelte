@@ -99,7 +99,7 @@
 </div>
 <div id="navbar" class="navbar-menu {menuClosed ? '' : 'is-active'}">
     <div class="navbar-start">
-        {#each items as item}
+        {#each items as item (item.id)}
             {#if item.place === "start"}
                 <UINavbarItem hidden="touch" {item} on:click={onClick} />
             {/if}

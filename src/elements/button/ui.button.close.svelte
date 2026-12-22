@@ -21,15 +21,7 @@
     /** @type {Props} */
     let {
         ariaLabel = "delete button",
-        light = false,
-        loading = false,
-        raised = false,
-        outlined = false,
-        inverted = false,
-        rounded = false,
         disabled = false,
-        state = "",
-        color = "",
         size = "",
         style = "",
         class: classes = "",

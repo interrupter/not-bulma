@@ -61,7 +61,9 @@
                     rejectOverlay();
                 }
             }
-        } catch {}
+        } catch {
+            // no-op
+        }
     }
 
     function rejectOverlay(data = {}) {

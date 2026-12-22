@@ -9,7 +9,7 @@ const returnIfOptionExists = (options, optionName, defaultValue)=>{
         }
     }
     return defaultValue;
-}
+};
 
 export default class CRUDVariantsPreloader {
 
@@ -80,7 +80,7 @@ export default class CRUDVariantsPreloader {
             const Model = controller.make[modelName]({});
             const actionMethod = this.getMethod(controller, requestedPreloads[prop]);
             requestsList.push(Model[`$${actionMethod}`]());
-        }
+        };
     }
 
     static async loadAll(controller, requestedPreloads){        
@@ -114,7 +114,7 @@ export default class CRUDVariantsPreloader {
                 id: item[this.getIdField(controller, options)],
                 title: item[this.getTitleField(controller, options)],
             };
-        }
+        };
     }
 
     static transformAndAddToLibResults(controller, type, preloadName, preloadOptions, results){  

@@ -34,7 +34,7 @@
 </script>
 
 <ul class="menu-list {closed ? 'is-closed' : ''}">
-    {#each items as item, index}
+    {#each items as item, index (index)}
         {#if item.items && item.items.length}
             <li class="is-no-follow-subtitle {item.classes}">
                 {#if typeof item.href !== "undefined" && item.href !== false}

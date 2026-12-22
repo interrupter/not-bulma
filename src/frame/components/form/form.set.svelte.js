@@ -1,5 +1,3 @@
-import Lib from "../../lib.js";
-import notCommon from "../../common.js";
 import notBase from "../../base.js";
 
 import UIAdapterSvelte from "../../ui.adapter.svelte";
@@ -40,8 +38,8 @@ class notFormSet extends notBase {
 
     constructor({
         options = {},
-        formComponent = UIFormComponent,
-        formSetComponent = UIFormSetComponent,
+        formComponent: _formComponent = UIFormComponent,
+        formSetComponent: _formSetComponent = UIFormSetComponent,
     }) {
         super({
             options: {

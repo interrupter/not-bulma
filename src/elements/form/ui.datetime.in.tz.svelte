@@ -18,7 +18,7 @@
                 const newIsoDate = newDate.toISOString();
                 return removeMsFromDate(newIsoDate, true);
             }
-        } catch (e) {
+        } catch (_e) {
             return;
         }
     }
@@ -109,7 +109,7 @@
         try {
             new Date(date);
             return true;
-        } catch (e) {
+        } catch (_e) {
             return false;
         }
     };

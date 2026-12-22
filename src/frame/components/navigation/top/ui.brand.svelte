@@ -18,6 +18,7 @@
 <a class="navbar-item" href={url}>
     <UIIcon {...icon} />
     {#if title}
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -- brand title html comes from app config, trusted -->
         {@html `<span class="navbar-item-brand-title">${title}</span>`}
     {/if}
 </a>

@@ -51,8 +51,7 @@
         if (!serviceOpenSelectorMethod) {
             throw new Error("serviceOpenSelectorMethod is not set");
         }
-        getService()
-            [serviceOpenSelectorMethod]()
+        getService()[serviceOpenSelectorMethod]()
             .then((results) => {
                 value = results._id;
                 modelData = results;
@@ -151,5 +150,5 @@
 </script>
 
 <div class="control">
-    <UIButtons values={VISIBLE_BUTTONS} classes={"is-no-flex-wrap"}></UIButtons>
+    <UIButtons values={VISIBLE_BUTTONS} classes="is-no-flex-wrap"></UIButtons>
 </div>

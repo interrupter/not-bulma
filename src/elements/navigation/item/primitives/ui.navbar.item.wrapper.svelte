@@ -24,8 +24,7 @@
         tabIndex = 0,
         children,
         onclick,
-        onkeyup,
-        ...other
+        onkeyup
     } = $props();
 </script>
 

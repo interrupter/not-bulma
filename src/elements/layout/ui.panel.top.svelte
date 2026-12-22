@@ -16,13 +16,26 @@
         sections = [],
         items = [],
         root = "",
-        navigate = null,
         brand = false,
-        burger = true,
-        burgerControlsSidemenu = true,
         class: classes = "",
         onClick = () => {},
     } = $props();
+
+    let sectionsItems = $derived.by(() => {
+        const result = {};
+        for (const section of sections) {
+            result[section.id] = items.filter((t) => t.section === section.id);
+        }
+        return result;
+    });
+
+    let sectionsItemsCount = $derived.by(() => {
+        const result = {};
+        for (const section of sections) {
+            result[section.id] = sectionsItems[section.id].length;
+        }
+        return result;
+    });
 </script>
 
 <NavbarWrapper class={classes}>

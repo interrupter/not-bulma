@@ -329,7 +329,7 @@ class ListGroupsUITreeDTO {
                 indexes.itemIndex
             ].actions.length
         ) {
-            Object.keys(uiProps).forEach((key) => {
+            Object.keys(actionsUIProps).forEach((key) => {
                 selectorGroupsItems[indexes.groupIndex].description.values[
                     indexes.itemIndex
                 ][0][key] = actionsUIProps[key];

@@ -33,7 +33,6 @@
         variants = [],
         fieldname = "tag",
         readonly = false,
-        valid = true,
         beforeAdd = (/*variant, variants*/) => {
             return true;
         },
@@ -43,7 +42,7 @@
         getItemTitle = (variant) => {
             return variant.title;
         },
-        //eslint-disable-next-line no-unused-vars
+         
         getItemType = (variant) => {
             return variant?.type ?? "info";
         },
@@ -144,7 +143,7 @@ item = {
                         selected={true}
                         title={LC_SELECT_FROM_LIST}
                     />
-                    {#each variants as variant}
+                    {#each variants as variant (variant.id)}
                         <UISelectOption
                             value={variant.id}
                             title={variant.title}
@@ -153,8 +152,8 @@ item = {
                 </select>
             </div>
             <UIButton
-                color={"primary"}
-                size={"small"}
+                color="primary"
+                size="small"
                 action={add}
                 title={LC_ADD}
             />

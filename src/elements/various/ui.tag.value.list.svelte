@@ -6,7 +6,7 @@
 
 {#if value.length}
     <div class="field is-grouped is-grouped-multiline">
-        {#each value as tagValueProps}
+        {#each value as tagValueProps, index (index)}
             <div class="control">
                 <UITagValue {...tagValueProps} />
             </div>

@@ -13,10 +13,7 @@
         items = [],
         root,
         onclick,
-        class: classes = "",
-        children,
-        url,
-        ...other
+        url
     } = $props();
 
     onMount(() => {
@@ -62,7 +59,7 @@
         {/each}
     </UINavbarMenuStart>
     <UINavbarMenuEnd>
-        {#each items as item, index (item.id)}
+        {#each items as item (item.id)}
             {#if placeIs(item.place, "end")}
                 <UINavbarItemGeneric
                     hidden="touch"

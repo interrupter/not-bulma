@@ -9,7 +9,6 @@ const config = {
         "../src/elements/**/**/**/*.stories.@(js|ts|svelte)",
     ],
     addons: [
-        "@storybook/addon-svelte-csf",
         "@chromatic-com/storybook",
         "@storybook/addon-docs",
         "@storybook/addon-a11y",

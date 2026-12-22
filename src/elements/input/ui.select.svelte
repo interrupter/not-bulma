@@ -26,7 +26,6 @@
     let {
         value = $bindable(""),
         variants = [],
-        placeholder = "",
         emptyValueTitle = "no-selection",
         emptyValueEnabled = true,
         emptyValue = "",
@@ -39,10 +38,9 @@
         valid = true,
         class: classes = "",
         onchange = () => true,
+        placeholder: _placeholder = "",
         ...others
     } = $props();
-
-    let selectedVariants = $state([]);
 
     function filterSelectedVariants(variant) {
         if (value) {
@@ -85,11 +83,11 @@
         onchange(data);
     }
 
-    $effect(() => {
-        selectedVariants = Array.isArray(variants)
+    let selectedVariants = $derived(
+        Array.isArray(variants)
             ? variants.filter(filterSelectedVariants)
-            : [];
-    });
+            : []
+    );
 
     let invalid = $derived(!valid);
 
@@ -109,7 +107,7 @@
 
 {#if readonly}
     {#if value}
-        {#each selectedVariants as selectedVariant}
+        {#each selectedVariants as selectedVariant (selectedVariant.id)}
             <span class="mr-2">{$LOCALE[selectedVariant.title]}</span>
         {/each}
     {:else if emptyValueEnabled}

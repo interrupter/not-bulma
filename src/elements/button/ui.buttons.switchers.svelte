@@ -1,6 +1,5 @@
 <script>
-    import { createEventDispatcher, onMount } from "svelte";
-    const dispatch = createEventDispatcher();
+    import { onMount } from "svelte";
     import UIButtonSwitch from "./ui.button.switch.svelte";
 
     const selectHistory = [];
@@ -34,14 +33,6 @@
 
     function countSelected() {
         return values.filter((btn) => btn.selected).length;
-    }
-
-    function toggleFirstSuited(toValue) {
-        const index = values.findIndex((itm) => (itm.selected = !toValue));
-        if (index > -1) {
-            values[index].selected = toValue;
-            addToHistory(index);
-        }
     }
 
     function selectUpToMin(cnt, indexOfCurrent) {

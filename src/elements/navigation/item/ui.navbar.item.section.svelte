@@ -17,7 +17,6 @@
         root = "",
         onclick = () => {},
         item,
-        renderer,
         hidden = "",
         hoverable = true,
         arrowless = false,
@@ -38,7 +37,6 @@
         {onclick}
         {right}
     >
-        {@debug item}
         {#snippet label(props)}<NavbarItemHasDropdownLabel
                 {...props}
                 item={{ ...item, items: null }}

@@ -79,7 +79,7 @@ export default class notServiceModelSearch {
             } else {
                 return emptyResult();
             }
-        } catch (e) {
+        } catch (_e) {
             return emptyResult();
         }
     }

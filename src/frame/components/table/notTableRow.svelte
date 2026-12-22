@@ -21,7 +21,6 @@
 
     /** @type {Props} */
     let {
-        id,
         item = {},
         helpers = {},
         fields = [],
@@ -55,7 +54,7 @@
             />
         </td>
     {/if}
-    {#each fields as field}
+    {#each fields as field (field.path)}
         <UITableCell {field} {helpers} {item} {getItemId} />
     {/each}
 </tr>

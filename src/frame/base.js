@@ -48,7 +48,6 @@ export default class notBase extends EventEmitter {
         switch (args.length) {
             case 1: {
                 /* set collection */
-                what = args[0];
                 break;
             }
             case 2: {

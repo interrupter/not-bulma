@@ -43,7 +43,6 @@
         validated = false,
         errors = false,
         formErrors = false,
-        formLevelError = false,
         beforeAdd = (/*variant, variants*/) => {
             return true;
         },
@@ -53,7 +52,7 @@
         getItemTitle = (variant) => {
             return variant.title;
         },
-        getItemType = (variant) => {
+        getItemType = (_variant) => {
             return "info";
         },
         buildItem = (variant) => {
@@ -138,7 +137,6 @@ item = {
     run(() => {
         showErrors = !(validated && valid) && inputStarted;
     });
-    let invalid = $derived(valid === false || formLevelError);
     let validationClasses = $state(UICommon.CLASS_OK);
     run(() => {
         validationClasses =
@@ -171,7 +169,7 @@ item = {
                         <option value="-1" selected
                             >{$LOCALE[LC_SELECT_FROM_LIST]}</option
                         >
-                        {#each variants as variant}
+                        {#each variants as variant (variant.id)}
                             <option value={variant.id}
                                 >{$LOCALE[variant.title]}</option
                             >

@@ -1,5 +1,3 @@
-import UICommon from "../../../common.js";
-
 import ListGroupsValueDTOMultipleBehaviour from "./list.groups.value.dto.multiple.behaviour.js";
 import ListGroupsValueDTOSingleBehaviour from "./list.groups.value.dto.single.behaviour.js";
 
@@ -69,7 +67,7 @@ class ListGroupsValueDTO {
         );
     }
 
-    static valueAsVariants(value, variants) {
+    static valueAsVariants(value, variants, options) {
         return this.behaviour(options).valueAsVariants(value, variants);
     }
 }

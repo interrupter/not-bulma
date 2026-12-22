@@ -1,6 +1,4 @@
 <script>
-    import { LOCALE } from "../../../locale";
-
     import UILoader from "../../../elements/various/ui.loader.svelte";
     import UIContainer from "../../../elements/layout/ui.container.svelte";
     import UINotificationError from "../../../elements/notification/ui.error.svelte";

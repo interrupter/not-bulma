@@ -133,10 +133,6 @@
         return Math.round(Math.exp((pos - posMin) * lScale + lMin));
     }
 
-    function getLogarithmicPosition(val) {
-        val = parseInt(val);
-        return posMin + (Math.log(val) - lMin) / lScale;
-    }
 </script>
 
 <div class="control {iconClasses}">
@@ -169,7 +165,7 @@
         >
         {#if Array.isArray(tickmarks) && tickmarks.length}
             <datalist id="form-field-range-{fieldname}-tickmarks">
-                {#each tickmarks as tickmark}
+                {#each tickmarks as tickmark (tickmark.value)}
                     <option value={tickmark.value} label={tickmark.label}
                     ></option>
                 {/each}

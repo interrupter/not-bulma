@@ -30,7 +30,7 @@
 </script>
 
 {#if _values.length}
-    {#each _values as item}
+    {#each _values as item, index (index)}
         {@const SvelteComponent = componentConstructor}
         <SvelteComponent
             {...item}

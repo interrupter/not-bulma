@@ -76,9 +76,6 @@ value: variantId
         listComponent = UIList,
         listComponentProps = {},
         returnVariant = false,
-        getUIItem = (valueId) => {
-            return variantsButtons.find((btnVal) => btnVal.value === valueId);
-        },
         UIItemHasValue = (item, val) => {
             return item.value == val;
         },
@@ -119,7 +116,6 @@ value: variantId
     }
 
     const getCurrentVariant = () => {
-        const val = $state.snapshot(value);
         return variants.find((va) => va.value === value);
     };
 

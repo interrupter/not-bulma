@@ -5,7 +5,9 @@ import notCommon from "../../common.js";
 import UITable from "./notTable.svelte";
 import UIAdapterSvelte from "../../ui.adapter.svelte.js";
 
-const CONST_ID_DUBLICATE_POSTFIX = "__dublicate__";
+// NOTE: the literal keeps the legacy "dublicate" spelling on purpose —
+// it can surface in field paths and event payloads, so it is not renamed
+const CONST_ID_DUPLICATE_POSTFIX = "__dublicate__";
 
 const OPT_DEFAULT_PAGE_SIZE = 20,
     OPT_DEFAULT_PAGE_NUMBER = 0,
@@ -203,7 +205,7 @@ class notTable extends EventEmitter {
     
     onRowSelectChange({id, selected}){
         if(selected){
-            this.#data.selected[id] = true
+            this.#data.selected[id] = true;
         }else if(Object.hasOwn(this.#data.selected, id)){
             delete this.#data.selected[id];
         }
@@ -460,7 +462,7 @@ class notTable extends EventEmitter {
         try {
             let names = Object.keys(this.getSorter());
             return this.getSorter()[names[0]];
-        } catch (e) {
+        } catch (_e) {
             return OPT_DEFAULT_SORT_DIRECTION;
         }
     }
@@ -826,13 +828,13 @@ class notTable extends EventEmitter {
         let fields = this.getOptions("fields", []);
         fields.forEach((field) => {
             if (pathId === field.path) {
-                field.path = field.path + CONST_ID_DUBLICATE_POSTFIX;
+                field.path = field.path + CONST_ID_DUPLICATE_POSTFIX;
             }
         });
     }
 
     readFieldValue(path, item, helpers) {
-        if (path.indexOf(CONST_ID_DUBLICATE_POSTFIX) > -1) {
+        if (path.indexOf(CONST_ID_DUPLICATE_POSTFIX) > -1) {
             const fieldId = this.getOptions("idField");
             const pathId = ":" + fieldId;
             return notPath.get(pathId, item, helpers);

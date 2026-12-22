@@ -35,7 +35,6 @@
         hideLabel = false,
         placeholder = "",
         fieldname = "textfield",
-        icon = false,
         required = true,
         readonly = false,
         disabled = false,
@@ -48,9 +47,6 @@
         onchange = () => {},
     } = $props();
 
-    let iconClasses = $derived(
-        (icon ? " has-icons-left " : "") + " has-icons-right "
-    );
     let allErrors = $state([]);
     run(() => {
         allErrors = [].concat(

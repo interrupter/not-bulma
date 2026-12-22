@@ -5,7 +5,6 @@
     import "bulma-switch";
     import UICommon from "../common.js";
     import ErrorsList from "../various/ui.errors.list.svelte";
-    import UIBooleans from "../various/ui.booleans.svelte";
 
     /**
      * @typedef {Object} Props
@@ -34,14 +33,9 @@
         inputStarted = false,
         value = [],
         variants = [],
-        label = "",
-        hideLabel = false,
-        placeholder = "",
         fieldname = "textfield",
-        icon = false,
         required = true,
         readonly = false,
-        multiple = true,
         disabled = false,
         valid = true,
         styling = " is-rounded is-success ",
@@ -54,9 +48,6 @@
         onchange = () => {},
     } = $props();
 
-    let iconClasses = $derived(
-        (icon ? " has-icons-left " : "") + " has-icons-right "
-    );
     let allErrors = $state([]);
     run(() => {
         allErrors = [].concat(

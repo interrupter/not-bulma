@@ -10,11 +10,7 @@
     /** @type {Props} */
     let { id, class: classes = "", children } = $props();
 
-    let classesInner = $state(`block-inner-vertical ${classes}`);
-
-    $effect(() => {
-        classesInner = `block-inner-vertical ${classes}`;
-    });
+    let classesInner = $derived(`block-inner-vertical ${classes}`);
 </script>
 
 <UIBlock {id} class={classesInner}>

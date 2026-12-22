@@ -14,6 +14,10 @@ export { Buttons };
 import * as Forms from './form';
 export {Forms};
 
+//bare input elements (без обвязок форм-билдера)
+import * as Inputs from './input';
+export {Inputs};
+
 //icons variants
 import * as Icons from './icon';
 export {Icons};
@@ -33,6 +37,10 @@ export {Lists};
 
 import * as Modals from './modal';
 export {Modals};
+
+//navigation elements (navbar)
+import * as Navigations from './navigation';
+export {Navigations};
 
 import * as Notifications from './notification';
 export {Notifications};

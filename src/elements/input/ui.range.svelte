@@ -62,7 +62,7 @@
     <output for="form-field-range-{fieldname}">{value}</output>
     {#if Array.isArray(tickmarks) && tickmarks.length}
         <datalist id="form-field-range-{fieldname}-tickmarks">
-            {#each tickmarks as tickmark}
+            {#each tickmarks as tickmark (tickmark.value)}
                 <option value={tickmark.value} label={tickmark.label}></option>
             {/each}
         </datalist>

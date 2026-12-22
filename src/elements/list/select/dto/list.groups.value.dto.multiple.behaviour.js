@@ -3,7 +3,7 @@ import UICommon from "../../../common.js";
 class ListGroupsValueDTOMultipleBehaviour {
     static countItemsInValue(value) {
         if (value) {
-            return Object.values(value).reduce((a, b) => (a += b.length), 0);
+            return Object.values(value).reduce((a, b) => a + b.length, 0);
         } else {
             return 0;
         }
@@ -102,13 +102,13 @@ class ListGroupsValueDTOMultipleBehaviour {
         });
     }
 
-    static selectNone(variants, value, options) {
+    static selectNone(variants, value, _options) {
         Object.keys(value).forEach((groupId) => {
             delete value[groupId];
         });
     }
 
-    static selectAllInGroup(variants, value, groupId, options) {
+    static selectAllInGroup(variants, value, groupId, _options) {
         if (!UICommon.stringOrNumber(groupId)) {
             return;
         }
@@ -128,7 +128,7 @@ class ListGroupsValueDTOMultipleBehaviour {
         });
     }
 
-    static selectNoneInGroup(variants, value, groupId, options) {
+    static selectNoneInGroup(variants, value, groupId, _options) {
         if (value[groupId]) {
             delete value[groupId];
         }

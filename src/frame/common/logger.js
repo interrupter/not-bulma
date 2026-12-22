@@ -32,7 +32,7 @@ export function createLogging(nc) {
 
     function logMsg() {
         let now = nc.localIsoDate();
-        // eslint-disable-next-line no-console
+         
         window[nc.LOG].log(`[${now}]: `, ...arguments);
         nc.backlogAdd([`[${now}]: `, ...arguments], "log");
     }
@@ -46,7 +46,7 @@ export function createLogging(nc) {
         return function () {
             //not arrow bc of arguments special var is not available in arrow functions
             let now = nc.localIsoDate();
-            // eslint-disable-next-line no-console
+             
             window[nc.LOG].log(`[${now}]: ${prefix}::`, ...arguments);
             nc.backlogAdd([`[${now}]: ${prefix}::`, ...arguments], "log");
         };
@@ -88,7 +88,7 @@ export function createLogging(nc) {
     //Функция вывода сообщения об ошибке
     function logError() {
         let now = nc.localIsoDate();
-        // eslint-disable-next-line no-console
+         
         window[nc.LOG].error(`[${now}]: `, ...arguments);
         nc.backlogAdd([`[${now}]: `, ...arguments], "error");
     }
@@ -101,7 +101,7 @@ export function createLogging(nc) {
         return function () {
             //do not change to arrow function, bc of arguments
             let now = nc.localIsoDate();
-            // eslint-disable-next-line no-console
+             
             window[nc.LOG].error(`[${now}]: ${prefix}::`, ...arguments);
             nc.backlogAdd([`[${now}]: ${prefix}::`, ...arguments], "error");
         };
@@ -128,7 +128,7 @@ export function createLogging(nc) {
      */
     function trace() {
         if (!nc.get("production")) {
-            // eslint-disable-next-line no-console
+             
             window[nc.LOG].trace(...arguments);
         }
     }

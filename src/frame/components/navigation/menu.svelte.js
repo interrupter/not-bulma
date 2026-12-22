@@ -60,9 +60,9 @@ class Menu {
     static isDirectNavigation() {
         return this.app
             ? this.app.getOptions(
-                  this.getOptionsPathTo("directNavigation"),
-                  this.options.directNavigation
-              )
+                this.getOptionsPathTo("directNavigation"),
+                this.options.directNavigation
+            )
             : this.options.directNavigation;
     }
 

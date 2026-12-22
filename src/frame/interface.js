@@ -211,7 +211,7 @@ class notInterface extends notBase {
     }
 
     parseParams(start, end, line, record) {
-        let fieldName = "";
+        let fieldName;
         let len = start.length;
         while (line.indexOf(start) > -1) {
             let ind = line.indexOf(start);

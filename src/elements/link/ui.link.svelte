@@ -1,5 +1,5 @@
 <script>
-    import { getContext, hasContext, onMount } from "svelte";
+    import { getContext, hasContext } from "svelte";
     import { LOCALE } from "../../locale";
     /**
      * @typedef {Object} Props

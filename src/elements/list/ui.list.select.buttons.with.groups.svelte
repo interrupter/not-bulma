@@ -60,7 +60,6 @@ value: variantId
     let {
         fieldname = "list-select-tags",
         variants = $bindable([]),
-        variantsSelected = {},
         value = $bindable(),
         titleComponent = UITitle,
         titleComponentProps = { size: 5 },
@@ -108,20 +107,6 @@ value: variantId
         });
         ACTIONS = ACTIONS;
     });
-
-    function changeItemSelection(groupId, valueId, selected) {
-        const group = variants.find((group) => group.id === groupId);
-        if (group) {
-            const item = group.description.values.find(
-                (groupItem) => groupItem.value.id === valueId
-            );
-            if (item) {
-                item.selected = selected;
-            }
-        }
-        variants = variants;
-        triggerChange();
-    }
 
     export const selectAll = () => {
         setSelectionOfAll(true);

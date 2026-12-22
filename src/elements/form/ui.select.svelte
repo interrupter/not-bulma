@@ -45,10 +45,8 @@
         validated = false,
         errors = false,
         formErrors = false,
-        formLevelError = false,
         onchange = () => {},
         onInputStarted = () => {},
-        class: classes = "",
         idField = "id",
         titleField = "title",
     } = $props();
@@ -95,7 +93,7 @@
         inputStarted = true;
     }
 
-    function onBlur(ev) {
+    function onBlur(_ev) {
         let data = {
             field: fieldname,
             value: getSelectedValues(),
@@ -115,7 +113,7 @@
         return true;
     }
 
-    function onInput(ev) {
+    function onInput(_ev) {
         let data = {
             field: fieldname,
             value: getSelectedValues(),
@@ -139,7 +137,6 @@
     run(() => {
         showErrors = !(validated && valid) && inputStarted;
     });
-    let invalid = $derived(valid === false || formLevelError);
     let validationClasses = $state(UICommon.CLASS_OK);
     run(() => {
         validationClasses =
@@ -159,7 +156,7 @@
 <div class="control {iconClasses}">
     {#if readonly}
         {#if value}
-            {#each selectedVariants as selectedVariant}
+            {#each selectedVariants as selectedVariant (selectedVariant[idField])}
                 <span class="mr-2">{$LOCALE[selectedVariant[titleField]]}</span>
             {/each}
         {:else}
@@ -193,7 +190,7 @@
                         />
                     {/if}
                 {/if}
-                {#each variants as variant}
+                {#each variants as variant (variant[idField])}
                     {#if multiple}
                         <UISelectOption
                             value={variant[idField]}

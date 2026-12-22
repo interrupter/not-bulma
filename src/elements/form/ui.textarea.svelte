@@ -77,16 +77,6 @@
         onchange(data);
         return true;
     }
-
-    function onInput(ev) {
-        let data = {
-            field: fieldname,
-            value: ev.currentTarget.value,
-        };
-        inputStarted = true;
-        onchange(data);
-        return true;
-    }
 </script>
 
 <div class="control {iconClasses}">

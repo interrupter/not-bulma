@@ -18,11 +18,6 @@
         open,
     } = $props();
 
-    function onClick(ev) {
-        if (typeof navigate === "function") {
-            navigate(ev);
-        }
-    }
 </script>
 
 <aside

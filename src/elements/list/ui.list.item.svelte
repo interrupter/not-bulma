@@ -1,8 +1,6 @@
 <script>
     import { preventDefault } from "svelte/legacy";
 
-    import { onMount } from "svelte";
-
     import UITitle from "../various/ui.title.svelte";
     import UIButtons from "../button/ui.buttons.svelte";
     import UILinks from "../link/ui.links.svelte";
@@ -62,17 +60,13 @@
         onclick(value);
     }
 
-    let allActions = $state([]);
-    $effect(() => {
-        allActions = [...actions, ...listActions].map((btn) => {
+    let allActions = $derived(
+        [...actions, ...listActions].map((btn) => {
             return { ...btn, action: () => btn.action(value) };
-        });
-    });
+        })
+    );
 
-    let allLinks = $state([]);
-    $effect(() => {
-        allLinks = [...links, ...listLinks];
-    });
+    let allLinks = $derived([...links, ...listLinks]);
 </script>
 
 <div
@@ -81,8 +75,8 @@
     class="list-item {classes} {commonClasses} {last
         ? 'list-item-last'
         : ''} {first
-        ? 'list-item-first'
-        : ''}  {`list-item-at-${index}`} {`list-item-` +
+            ? 'list-item-first'
+            : ''}  {`list-item-at-${index}`} {`list-item-` +
         (index % 2 ? 'odd' : 'even')}"
     onclick={onClick}
     onkeyup={(e) => {

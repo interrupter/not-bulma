@@ -30,6 +30,8 @@ export default [
             "storybook-static/**/*",
             "**/*.scss",
             "**/*.css",
+            // Сторонние ассеты (бандлы FontAwesome и т.п.) — не наш код, не линтим.
+            "src/stories/assets/**/*",
         ],
     },
     js.configs.recommended,
@@ -40,8 +42,15 @@ export default [
             globals: {
                 ...globals.browser,
                 ...globals.mongo,
-                ...globals.mocha,
                 ENV: true,
+                // Svelte 5 runes — глобальные идентификаторы компилятора.
+                $state: "readonly",
+                $derived: "readonly",
+                $props: "readonly",
+                $bindable: "readonly",
+                $effect: "readonly",
+                $inspect: "readonly",
+                $host: "readonly",
             },
 
             parser: babelParser,
@@ -65,6 +74,14 @@ export default [
             "linebreak-style": ["error", "unix"],
             semi: ["error", "always"],
             "no-useless-escape": [0],
+            "no-unused-vars": [
+                "error",
+                {
+                    argsIgnorePattern: "^_",
+                    varsIgnorePattern: "^_",
+                    caughtErrorsIgnorePattern: "^_",
+                },
+            ],
 
             "no-restricted-imports": [
                 "error",

@@ -3,7 +3,6 @@
 
     import UISelect from "./ui.select.svelte";
     import notCommon from "../../frame/common";
-    import { DEFAULT_STATUS_SUCCESS } from "../../frame/const";
 
     import { onMount } from "svelte";
 

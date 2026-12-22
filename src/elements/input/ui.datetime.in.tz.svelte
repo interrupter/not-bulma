@@ -46,7 +46,6 @@
             removeSecFromDate(removeMsFromDate(new Date().toISOString()))
         ),
         timezoneOffset = 0,
-        human = true,
         color,
         size,
         required = false,
@@ -55,6 +54,7 @@
         valid = true,
         class: classes = "",
         onchange = () => true,
+        human: _human = true,
         ...others
     } = $props();
 

@@ -66,7 +66,7 @@ export default class CRUDActionList {
         };
         const actionsButtons = [...prepend];
         if (Array.isArray(actions)) {
-            actions.forEach((actionName, index) =>
+            actions.forEach((actionName, _index) =>
                 actionsButtons.push({                    
                     ...ACTIONS[actionName]
                 })

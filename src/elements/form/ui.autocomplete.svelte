@@ -52,16 +52,12 @@
         validated = false,
         errors = false,
         formErrors = false,
-        formLevelError = false,
         searchFunction = (/*term*/) => {
             return [];
         },
         onchange = () => {},
     } = $props();
 
-    let iconClasses = $derived(
-        (icon ? " has-icons-left " : "") + " has-icons-right "
-    );
     let allErrors = $state([]);
     run(() => {
         allErrors = [].concat(
@@ -73,7 +69,6 @@
     run(() => {
         showErrors = !(validated && valid) && inputStarted;
     });
-    let invalid = $derived(valid === false || formLevelError);
     let validationClasses = $state(UICommon.CLASS_OK);
     run(() => {
         validationClasses =

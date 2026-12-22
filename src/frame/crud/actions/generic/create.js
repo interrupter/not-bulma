@@ -35,7 +35,7 @@ class CRUDGenericActionCreate extends CRUDGenericAction {
      * @param {any}                         params
      * @returns {import('not-node/src/types').notAppResponse}
      */
-    static loadData(controller, params) {
+    static loadData(controller, _params) {
         let defData = controller.createDefault();
         if (defData.getData) {
             defData = defData.getData();
@@ -72,7 +72,7 @@ class CRUDGenericActionCreate extends CRUDGenericAction {
      * @param {string[]} params     list of route params
      * @param {object} response     API response
      */
-    static bindUIEvents(controller, params, response) {
+    static bindUIEvents(controller, params, _response) {
         if (notCommon.isFunc(controller.goBack)) {
             this.bindUIEvent(controller, "onreject", () =>
                 this.goBack(controller)

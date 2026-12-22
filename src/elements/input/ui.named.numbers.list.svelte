@@ -18,11 +18,8 @@
         placeholder = "new item",
         readonly = false,
         disabled = false,
-        required = true,
-        valid = true,
         onchange = () => true,
         class: classes = "",
-        ...others
     } = $props();
 
     const createNewVal = () => {
@@ -78,7 +75,7 @@
         </UIColumn>
         {#if !readonly}
             <UIColumn classes="is-2">
-                <UIButton icon={"minus"} action={() => remove(item.id)} />
+                <UIButton icon="minus" action={() => remove(item.id)} />
             </UIColumn>
         {/if}
     </UIColumns>
@@ -96,7 +93,7 @@
             <UINumber bind:value={newVal.number} />
         </UIColumn>
         <UIColumn classes="is-2">
-            <UIButton icon={"plus"} action={() => add()} />
+            <UIButton icon="plus" action={() => add()} />
         </UIColumn>
     </UIColumns>
 {/if}

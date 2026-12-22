@@ -93,7 +93,7 @@ export default class UIAdapterSvelte {
             });
         Object.keys(props).forEach(
             (key)=>{
-               if (!replaced.includes(key)) { 
+                if (!replaced.includes(key)) { 
                     this.#props[key] = props[key];
                 }
             });

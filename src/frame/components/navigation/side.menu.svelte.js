@@ -184,12 +184,12 @@ class notSideMenu extends Menu {
     static hide(e) {
         e && e.preventDefault();
         
-            if (this.isTouch()) {
-                this.menu.set('open', true);            
-            } else {
-                this.menu.set('open', false);            
-            }
-            this.resizeMain();
+        if (this.isTouch()) {
+            this.menu.set('open', true);            
+        } else {
+            this.menu.set('open', false);            
+        }
+        this.resizeMain();
         
         
         return false;
@@ -197,12 +197,12 @@ class notSideMenu extends Menu {
 
     static show(e) {
         e && e.preventDefault();        
-            if (this.isTouch()) {
-                this.menu.set('open', true);            
-            } else {
-                this.menu.set('open', false);            
-            }
-            this.resizeMain();
+        if (this.isTouch()) {
+            this.menu.set('open', true);            
+        } else {
+            this.menu.set('open', false);            
+        }
+        this.resizeMain();
                 
         return false;
     }

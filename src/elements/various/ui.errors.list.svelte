@@ -20,7 +20,7 @@
 {#if Array.isArray(errors) && errors.length}
     <p class="help {classes}" {id}>
         {#if show}
-            {#each errors as error}
+            {#each errors as error, index (index)}
                 <span>{$LOCALE[error]}</span>
             {/each}
         {:else}&nbsp;{/if}
