@@ -51,7 +51,6 @@
         itemClasses: "my-item",
     }}
     play={async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
         const items = canvasElement.querySelectorAll(".list-item");
         await expect(items).toHaveLength(2);
         // itemClasses становится commonClasses у каждого элемента
@@ -70,7 +69,6 @@
         actions: [{ title: "Действие", action: fn() }],
     }}
     play={async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
         // действия списка добавляются в каждый элемент
         const buttons = canvasElement.querySelectorAll(
             ".list-item-controls button"
@@ -126,7 +124,6 @@
         onclick: fn(),
     }}
     play={async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
         await userEvent.click(canvasElement.querySelector(".list-item"));
         await expect(args.onclick).toHaveBeenCalledTimes(1);
         // обработчик получает объект элемента целиком

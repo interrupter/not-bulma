@@ -17,7 +17,7 @@
         title: { title: "my.tag", color: "info" },
         value: { title: "my.value", color: "primary" },
     }}
-    play={async ({ canvas, canvasElement }) => {
+    play={async ({ canvasElement }) => {
         const wrapper = canvasElement.querySelector("#taggedValueId");
         await expect(wrapper).toBeInTheDocument();
         await expect(wrapper).toHaveClass("tags");

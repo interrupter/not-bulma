@@ -58,7 +58,6 @@
         itemLength: 5,
     }}
     play={async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
         // itemLength задает CSS-переменную --length для списка
         const list = canvasElement.querySelector(".list");
         await expect(list).toHaveAttribute("style", "--length: 5;");
@@ -76,7 +75,6 @@
         hiddenImages: true,
     }}
     play={async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
         const list = canvasElement.querySelector(".list");
         await expect(list).toHaveClass("list");
         await expect(list).toHaveClass("my-list");
@@ -100,7 +98,6 @@
         actions: [{ title: "Действие", action: fn() }],
     }}
     play={async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
         const buttons = canvasElement.querySelectorAll(
             ".list-item-controls button"
         );
@@ -121,7 +118,6 @@
         onclick: fn(),
     }}
     play={async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
         await userEvent.click(canvasElement.querySelector(".list-item"));
         await expect(args.onclick).toHaveBeenCalledTimes(1);
         await expect(args.onclick).toHaveBeenCalledWith({ id: 1, title: "Первый" });

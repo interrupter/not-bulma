@@ -57,7 +57,6 @@
         onclick: fn(),
     }}
     play={async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
         await userEvent.click(canvasElement.querySelector(".list-item"));
         await expect(args.onclick).toHaveBeenCalledTimes(1);
         await expect(args.onclick).toHaveBeenCalledWith({ id: 1 });
@@ -72,7 +71,6 @@
         onclick: fn(),
     }}
     play={async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
         const item = canvasElement.querySelector(".list-item");
         await fireEvent.keyUp(item, { key: "Enter" });
         await expect(args.onclick).toHaveBeenCalledTimes(1);
@@ -93,7 +91,6 @@
         onclickContent: fn(),
     }}
     play={async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
         await userEvent.click(canvasElement.querySelector(".list-item-content"));
         await expect(args.onclickContent).toHaveBeenCalledTimes(1);
         await expect(args.onclickContent).toHaveBeenCalledWith({ id: 1 });
@@ -113,7 +110,6 @@
         onclickTitle: fn(),
     }}
     play={async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
         await userEvent.click(canvasElement.querySelector(".list-item-title"));
         await expect(args.onclickTitle).toHaveBeenCalledTimes(1);
         await expect(args.onclickTitle).toHaveBeenCalledWith({ id: 1 });
@@ -134,7 +130,6 @@
         onclickDescription: fn(),
     }}
     play={async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
         await userEvent.click(
             canvasElement.querySelector(".list-item-description")
         );
@@ -156,7 +151,6 @@
         onclickImage: fn(),
     }}
     play={async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
         // картинка по умолчанию — figure.image.is-64x64 с img.is-rounded
         const figure = canvasElement.querySelector(".list-item-image figure");
         await expect(figure).toHaveClass("image");
@@ -182,7 +176,6 @@
         onclick: fn(),
     }}
     play={async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
         const controls = canvasElement.querySelector(".list-item-controls");
         await expect(controls).toBeInTheDocument();
         const button = within(controls).getByRole("button", {
@@ -207,7 +200,6 @@
         last: false,
     }}
     play={async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
         const item = canvasElement.querySelector(".list-item");
         await expect(item).toHaveClass("list-item-first");
         await expect(item).toHaveClass("list-item-at-0");
@@ -226,7 +218,6 @@
         last: true,
     }}
     play={async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
         const item = canvasElement.querySelector(".list-item");
         await expect(item).toHaveClass("list-item-last");
         await expect(item).toHaveClass("list-item-at-1");
@@ -244,7 +235,6 @@
         commonClasses: "common-item",
     }}
     play={async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
         const item = canvasElement.querySelector(".list-item");
         await expect(item).toHaveClass("list-item");
         await expect(item).toHaveClass("my-item");

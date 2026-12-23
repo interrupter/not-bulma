@@ -89,7 +89,6 @@
         onchange: fn(),
     }}
     play={async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
         const descriptions = canvasElement.querySelectorAll(
             ".list-item-description"
         );
@@ -141,7 +140,6 @@
         onchange: fn(),
     }}
     play={async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
         const descriptions = canvasElement.querySelectorAll(
             ".list-item-description"
         );

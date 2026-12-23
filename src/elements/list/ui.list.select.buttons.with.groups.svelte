@@ -135,15 +135,15 @@ value: variantId
         variants = variants.map((group) =>
             groupId === group.id
                 ? {
-                      ...group,
-                      description: {
-                          ...group.description,
-                          values: group.description.values.map((itm) => ({
-                              ...itm,
-                              selected: selection,
-                          })),
-                      },
-                  }
+                    ...group,
+                    description: {
+                        ...group.description,
+                        values: group.description.values.map((itm) => ({
+                            ...itm,
+                            selected: selection,
+                        })),
+                    },
+                }
                 : group
         );
         triggerChange();
