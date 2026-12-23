@@ -54,6 +54,9 @@
         onclickContent = () => {},
         onclickTitle = () => {},
         onclickDescription = () => {},
+        // без явного объявления {onchange} в шаблоне резолвится в window.onchange (null),
+        // а null не подменяется дефолтом () => {} в дочерних компонентах (TypeError)
+        onchange = () => {},
     } = $props();
 
     function onClick() {

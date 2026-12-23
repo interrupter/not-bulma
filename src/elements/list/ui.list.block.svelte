@@ -57,7 +57,7 @@
             listActions={actions}
             listLinks={links}
             commonClasses={itemClasses}
-            bindvalue={items[index]}
+            bind:value={items[index]}
             {index}
             first={index === 0}
             last={index === items.length - 1}

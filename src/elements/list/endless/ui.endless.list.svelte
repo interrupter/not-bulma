@@ -37,8 +37,16 @@
         listNavigationComponentProps = {}
     } = $props();
 
-    function select({ detail }) {
+    function select(detail) {
         dispatch("select", detail);
+    }
+
+    function prev() {
+        dispatch("prev");
+    }
+
+    function next() {
+        dispatch("next");
     }
 
     const SvelteComponent_2 = $derived(listNavigationComponent);
@@ -49,7 +57,7 @@
         {#each data.list as item (item.id)}
             {@const SvelteComponent = itemComponent}
             <SvelteComponent
-                on:click={select}
+                onclick={select}
                 {...itemComponentProps}
                 {...item}
             />
@@ -67,6 +75,6 @@
     bind:pages={data.pages}
     bind:skip={data.skip}
     bind:count={data.count}
-    on:prev
-    on:next
+    onprev={prev}
+    onnext={next}
 />

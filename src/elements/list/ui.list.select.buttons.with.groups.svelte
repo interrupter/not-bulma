@@ -80,8 +80,11 @@ value: variantId
     } = $props();
     //
 
+    // id обязателен: ui.buttons рендерит each с ключом item.id,
+    // а ACTIONS пополняется в onMount, когда нормализация id уже не срабатывает
     const AVAILABLE_ACTIONS = {
         selectAll: {
+            id: "select-all",
             title: "Выбрать все",
             color: "success",
             action() {
@@ -89,6 +92,7 @@ value: variantId
             },
         },
         deselectAll: {
+            id: "deselect-all",
             title: "Снять выделение со всех",
             color: "",
             action() {
@@ -124,25 +128,38 @@ value: variantId
         setSelectionOfGroup(groupId, false);
     };
 
+    // Глубокое immutable-обновление: переприсваивание той же ссылки не инвалидирует
+    // реактивность, а мутация вложенных объектов не видна keyed-each и prop-сигналам
+    // дочерних компонентов, поэтому каждый уровень получает новые ссылки.
     export const setSelectionOfGroup = (groupId, selection) => {
-        variants.forEach((group) => {
-            if (groupId === group.id) {
-                group.description.values.forEach((itm) => {
-                    itm.selected = selection;
-                });
-            }
-        });
-        variants = variants;
+        variants = variants.map((group) =>
+            groupId === group.id
+                ? {
+                      ...group,
+                      description: {
+                          ...group.description,
+                          values: group.description.values.map((itm) => ({
+                              ...itm,
+                              selected: selection,
+                          })),
+                      },
+                  }
+                : group
+        );
         triggerChange();
     };
 
     export const setSelectionOfAll = (selection) => {
-        variants.forEach((group) => {
-            group.description.values.forEach((itm) => {
-                itm.selected = selection;
-            });
-        });
-        variants = variants;
+        variants = variants.map((group) => ({
+            ...group,
+            description: {
+                ...group.description,
+                values: group.description.values.map((itm) => ({
+                    ...itm,
+                    selected: selection,
+                })),
+            },
+        }));
         triggerChange();
     };
 

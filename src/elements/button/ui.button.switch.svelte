@@ -1,6 +1,4 @@
 <script>
-    import { run } from "svelte/legacy";
-
     import UIButton from "./ui.button.svelte";
 
     /**
@@ -76,17 +74,12 @@
         });
     }
 
-    let uiElement = $state();
-
-    run(() => {
-        if (uiElement) {
-            selected ? uiElement.$set(uiOn()) : uiElement.$set(uiOff());
-        }
-    });
+    // uiOn/uiOff прокидываем через spread props, а не $set: $set не работает
+    // с runes-компонентами (component_api_changed), класс is-success не применялся
+    let uiProps = $derived(selected ? uiOn() : uiOff());
 </script>
 
 <UIButton
-    bind:this={uiElement}
     {title}
     {light}
     {loading}
@@ -98,6 +91,7 @@
     state={notState}
     {type}
     {color}
+    {...uiProps}
     {size}
     {classes}
     {icon}

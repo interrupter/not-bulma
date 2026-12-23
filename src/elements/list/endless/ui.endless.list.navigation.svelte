@@ -2,9 +2,6 @@
     import {LOCALE} from '../../../locale';
     import UIButton from '../../button/ui.button.svelte';
     
-    import {createEventDispatcher} from 'svelte';
-    const dispatch = createEventDispatcher();
-
    // export let skip = 0;
     
 
@@ -17,12 +14,14 @@
     */
 
    /** @type {Props} */
-   let {
-       page = 0,
-       pages = 0,
-       buttonComponent = UIButton,
-       buttonComponentProps = {}
-   } = $props();
+    let {
+        page = 0,
+        pages = 0,
+        buttonComponent = UIButton,
+        buttonComponentProps = {},
+        onprev = () => {},
+        onnext = () => {}
+    } = $props();
 
 </script>
 
@@ -33,7 +32,7 @@
         {@const SvelteComponent = buttonComponent}
         <SvelteComponent            
             {...buttonComponentProps}
-            action={() => dispatch('prev')}
+            action={() => onprev()}
             >{$LOCALE['not-node:list_navigation_prev_button_label']}</SvelteComponent>
         {/if}
     </div>
@@ -47,10 +46,9 @@
         {@const SvelteComponent_1 = buttonComponent}
         <SvelteComponent_1            
             {...buttonComponentProps}
-            action={() => dispatch('next')}
+            action={() => onnext()}
             >{$LOCALE['not-node:list_navigation_next_button_label']}</SvelteComponent_1>
         {/if}
     </div>
 </div>
 {/if}
-

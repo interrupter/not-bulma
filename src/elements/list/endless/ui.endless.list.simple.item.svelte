@@ -1,13 +1,10 @@
 <script>
     import { preventDefault } from 'svelte/legacy';
 
-    import { createEventDispatcher } from "svelte";
-    const dispatch = createEventDispatcher();
-
-    let { title, id, _id } = $props();
+    let { title, id, _id, onclick = () => {} } = $props();
 
     function click() {
-        dispatch("click", {
+        onclick({
             _id,
             id,
             title,
