@@ -52,8 +52,12 @@
 
     function closeOverlay(e) {
         try {
-            if (e && e.originalTarget) {
-                const target = e.originalTarget;
+            // В Svelte 5 обработчики получают нативные события:
+            // у них есть target, но нет originalTarget (это наследие
+            // компоненты Svelte 3/4). Закрытие только по клику на сам
+            // оверлей, а не на его содержимое.
+            if (e && e.target) {
+                const target = e.target;
                 if (
                     target.classList &&
                     target.classList.contains("is-overlay")
