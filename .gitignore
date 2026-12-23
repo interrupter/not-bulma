@@ -4,6 +4,7 @@ node_modules/
 coverage/
 .nyc_output/
 log.*
+*.log
 test/logs/*
 cypress/screenshots/
 cypress/videos/
@@ -11,3 +12,4 @@ cypress/videos/
 *storybook.log
 
 storybook-static
+.storybook/*.bak
