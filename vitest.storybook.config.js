@@ -1,11 +1,14 @@
 import { defineConfig } from "vitest/config";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
-import { svelteVite } from "@storybook/svelte-vite/plugin";
+import { playwright } from "@vitest/browser-playwright";
 
-// Storybook browser-тесты. Пока не запустятся: стори проекта в старом CSF-формате,
-// а storybook 11 требует defineMeta из @storybook/svelte-vite (миграция CSF).
+// Storybook browser-тесты: стори мигрированы на defineMeta (CSF из
+// @storybook/svelte-vite), прогон через addon-vitest (a11y-проверки и т.п.).
 export default defineConfig({
-    plugins: [svelteVite()],
+    // Плагин svelte() здесь НЕ регистрируется: storybookTest() применяет
+    // viteFinal из .storybook/main.js, где @sveltejs/vite-plugin-svelte
+    // добавляется один раз (с extensions: ['.svelte']). Двойная регистрация
+    // сломала бы компиляцию (.svelte-файлы компилировались бы дважды).
     test: {
         projects: [
             {
@@ -16,10 +19,13 @@ export default defineConfig({
                     browser: {
                         enabled: true,
                         headless: true,
-                        provider: "@vitest/browser-playwright",
+                        provider: playwright(),
                         screenshotFailures: false,
+                        instances: [{ browser: "chromium" }],
                     },
-                    setupFiles: [".storybook/vitest.setup.js"],
+                    // setupFiles не нужны: @storybook/addon-vitest сам применяет
+                    // project annotations из .storybook/preview и зарегистрированных
+                    // аддонов (включая @storybook/addon-a11y).
                 },
             },
         ],
