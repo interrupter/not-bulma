@@ -1,5 +1,5 @@
 <script>
-    import UITagValue from "not-bulma/src/elements/various/ui.tag.value.svelte";
+    import UITagValue from "./ui.tag.value.svelte";
 
     let { value = [] } = $props();
 </script>
