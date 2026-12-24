@@ -2,7 +2,7 @@ import { Runner } from "not-validation";
 import UIAdapterSvelte from "../../ui.adapter.svelte";
 
 import { VARIANTS } from "../../LIB.js";
-import Lib from "../../lib.js";
+import Lib from "../../lib.registry.js";
 import notCommon from "../../common.js";
 import notBase from "../../base.js";
 
