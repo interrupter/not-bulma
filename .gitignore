@@ -12,3 +12,7 @@ cypress/videos/
 
 storybook-static
 .storybook/*.bak
+
+# Артефакты сборки (пересобираются: npm run build / npm run dev / npm run docs)
+dist/
+docs/
