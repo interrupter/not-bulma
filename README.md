@@ -85,14 +85,14 @@ npm install          # установка зависимостей (нужен N
 npm run dev          # параллельно: watch SCSS, watch pug-страницы, watch-сборка JS (chokidar), serve ./examples/dist
 npm run build        # production-сборка dist/notBulma.js + notBulma.min.js + notBulma.css
 npm run build:dev    # dev-сборка
-npm test             # юнит-тесты (mocha)
+npm test             # lint + проверка legacy-синтаксиса + юнит-тесты (vitest)
 npm run lint         # eslint по src
 npm run lint:legacy  # проверка legacy-синтаксиса (scripts/lint-legacy.mjs)
 npm run storybook    # Storybook на http://localhost:6006
 npm run docs         # генерация jsdoc в docs/ (шаблон устарел — ink-docstrap)
 ```
 
-Живое демо всех компонентов — в `examples/` (pug-страницы + JS, сборка в `examples/dist/`). Устаревшая сгенерированная jsdoc-документация лежит в `docs/`.
+Живое демо всех компонентов — в `examples/` (pug-страницы + JS, сборка в `examples/dist/`). Артефакты сборки (`dist/`, `examples/dist/`) и jsdoc-вывод `docs/` в git не хранятся — пересобираются `npm run build` / `npm run dev` / `npm run docs`.
 
 ## Структура
 
