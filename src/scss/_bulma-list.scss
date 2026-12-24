@@ -1,13 +1,14 @@
-@import "bulma/sass/utilities/mixins.scss";
+@use "bulma/sass/utilities" as bulma;
+@use "bulma/sass/utilities/mixins" as bulma-mixins;
 
-$list-color: $text !default;
-$list-item-description-color: $text-weak !default;
-$list-item-divider-color: $border !default;
-$list-item-hover-color: $scheme-main-bis !default;
+$list-color: bulma.$text !default;
+$list-item-description-color: bulma.$text-weak !default;
+$list-item-divider-color: bulma.$border !default;
+$list-item-hover-color: bulma.$scheme-main-bis !default;
 $list-item-image-margin: 0.75em !default;
 $list-item-padding: 0.75em !default;
-$list-item-title-color: $text-strong !default;
-$list-item-title-weight: $weight-semibold !default;
+$list-item-title-color: bulma.$text-strong !default;
+$list-item-title-weight: bulma.$weight-semibold !default;
 
 @mixin has-mouse-pointer {
   @media (hover: hover) {
@@ -42,7 +43,7 @@ $list-item-title-weight: $weight-semibold !default;
   }
   &.selectable-items .list-item:hover,
   &.selectable-items .list-item.is-active{
-    background-color: $info;
+    background-color: bulma.$info;
   }
 }
 
@@ -64,7 +65,7 @@ $list-item-title-weight: $weight-semibold !default;
   &:not(:last-child):not(.box) {
     border-bottom: 1px solid $list-item-divider-color;
   }
-  @include mobile {
+  @include bulma-mixins.mobile {
     .list:not(.has-overflow-ellipsis) &{
       flex-wrap: wrap;
     }
@@ -73,7 +74,7 @@ $list-item-title-weight: $weight-semibold !default;
 .list-item-image {
   flex-shrink: 0;
   margin-right: $list-item-image-margin;
-  @include mobile {
+  @include bulma-mixins.mobile {
     padding: 0.5rem 0;
   }
 }
@@ -81,7 +82,7 @@ $list-item-title-weight: $weight-semibold !default;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  @include mobile {
+  @include bulma-mixins.mobile {
     padding: 0.5rem 0;
   }
 }
@@ -95,11 +96,11 @@ $list-item-title-weight: $weight-semibold !default;
 .list-item-controls {
   flex-shrink: 0;
   transition: opacity ease-out 0.125s;
-  @include mobile {
+  @include bulma-mixins.mobile {
     padding: 0.5rem 0;
     flex-wrap: wrap;
   }
-  @include tablet {
+  @include bulma-mixins.tablet {
     padding-left: $list-item-padding;
     .list:not(.has-visible-pointer-controls) & {
       align-items: center;

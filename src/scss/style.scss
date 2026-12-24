@@ -1,21 +1,20 @@
-@import "bulma/sass/utilities/_index.scss";
+@use "bulma/sass/utilities";
 
-@import "./_buttons.scss";
-@import "./_card.scss";
-@import "./_helpers.scss";
-@import "./_menu.scss";
-@import "./_position.scss";
-@import "./_forms.scss";
-@import "./_loader.scss";
-@import "./_padding.scss";
-@import "./_images.scss";
-@import "./_pagination.scss";
-@import "./_navbar.scss";
-@import "./_overlay.scss";
-@import "./_breadcrumbs.scss";
+@use "./buttons";
+@use "./card";
+@use "./helpers";
+@use "./menu";
+@use "./position";
+@use "./forms";
+@use "./loader";
+@use "./padding";
+@use "./images";
+@use "./pagination";
+@use "./navbar";
+@use "./overlay";
+@use "./breadcrumbs";
 
-@import "./_bulma-list.scss";
+@use "./bulma-list";
 
-@import "./_list-select.scss";
-
+@use "./list-select";
 
