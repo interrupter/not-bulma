@@ -202,9 +202,7 @@ class notRouter extends notBase {
         }
     }
 
-    hrefClick() {
-        //console.log(...arguments);
-    }
+    hrefClick() {}
 
     getRoot() {
         return this.getWorking("root");

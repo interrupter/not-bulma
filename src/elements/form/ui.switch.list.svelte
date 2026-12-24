@@ -83,9 +83,7 @@
     }
 
     function onBlur(ev) {
-        console.log("switch list element blur", ev);
         const varId = ev.target.id.split("-variant-").at(-1);
-        console.log(varId);
         ev.target.checked ? addId(varId) : remId(varId);
         let data = {
             field: fieldname,
@@ -97,9 +95,7 @@
     }
 
     function onInput(ev) {
-        console.log("switch list element input", ev);
         const varId = ev.target.id.split("-variant-").at(-1);
-        console.log(varId);
         ev.target.checked ? addId(varId) : remId(varId);
         let data = {
             field: fieldname,

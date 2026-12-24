@@ -8,9 +8,7 @@
         ariaExpanded = "false",
         dataTarget = "navbarBasicExample",
         class: classes = "",
-        onclick = () => {
-            console.log("click");
-        },
+        onclick = () => {},
     } = $props();
 
     onMount(() => {

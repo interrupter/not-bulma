@@ -25,12 +25,8 @@ export default class notServiceModelSearch {
         this.#props.onTermChange = async ({ detail }) => {
             this.#props.results =  await this.searchByTerm(detail);
         };
-        this.#props.onnext = () => {
-            console.log("next selector results");
-        };
-        this.#props.onprev = ()=>{
-            console.log("prev selector results");
-        };
+        this.#props.onnext = () => {};
+        this.#props.onprev = () => {};
         
     }
 
